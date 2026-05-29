@@ -7,6 +7,39 @@ Customers scan a table QR, suggest songs from Spotify, and upvote what plays nex
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/5-side-by-side.png" alt="Owner dashboard and customer queue side by side" width="900"/>
+  <br/>
+  <sub><em>Owner dashboard (left) and customer queue (right) — same cafe, real-time synced via Socket.io. "2 live" is the customer-side presence counter; the mor-renkli <code>▲</code> on "Gitti Gideli" is this session's approval, persisted in Redis.</em></sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/1-landing.png" alt="Landing page"/>
+      <p align="center"><sub><strong>Landing</strong> — what the product is, in 30 seconds</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/2-owner-dashboard.png" alt="Owner dashboard with Spotify Connect, QR code and customer URL"/>
+      <p align="center"><sub><strong>Owner dashboard</strong> — Spotify OAuth status, regenerable QR, customer URL, queue control</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/3-customer-queue.png" alt="Customer queue tab with Now Playing card and approval voting"/>
+      <p align="center"><sub><strong>Customer · Queue</strong> — live <em>Now Playing</em> card pulled from Spotify, queue sorted by approvals, taps toggle this session's ▲</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/4-customer-search.png" alt="Spotify search results for Tarkan"/>
+      <p align="center"><sub><strong>Customer · Search</strong> — real Spotify catalog via the cafe's OAuth token (no per-customer Spotify account)</sub></p>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Architecture
 
 ```
