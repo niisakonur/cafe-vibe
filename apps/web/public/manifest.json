@@ -1,0 +1,16 @@
+{
+  "name": "Cafe Vibe",
+  "short_name": "Cafe Vibe",
+  "description": "Scan, vote, vibe — the cafe's collaborative music queue.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0b10",
+  "theme_color": "#0b0b10",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

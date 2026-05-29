@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cafe-vibe-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cafevibe
+      POSTGRES_PASSWORD: cafevibe_dev
+      POSTGRES_DB: cafevibe
+    ports:
+      - "5433:5432"
+    volumes:
+      - cafe_vibe_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cafevibe -d cafevibe"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: cafe-vibe-redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - cafe_vibe_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  cafe_vibe_pgdata:
+  cafe_vibe_redisdata:

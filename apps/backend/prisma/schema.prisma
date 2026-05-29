@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model CafeOwner {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  displayName  String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  cafes        Cafe[]
+}
+
+model Cafe {
+  id      String @id @default(uuid())
+  ownerId String
+  owner   CafeOwner @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  name        String
+  slug        String  @unique
+  description String?
+
+  // Spotify OAuth state for this cafe (each cafe = 1 Spotify Premium account)
+  spotifyAccessToken    String?
+  spotifyRefreshToken   String?
+  spotifyTokenExpiresAt DateTime?
+  spotifyUserId         String?
+
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  historyLogs HistoryLog[]
+}
+
+model HistoryLog {
+  id        String   @id @default(uuid())
+  cafeId    String
+  cafe      Cafe     @relation(fields: [cafeId], references: [id], onDelete: Cascade)
+  trackUri  String
+  trackName String
+  artist    String
+  albumArt  String?
+  votes     Int      @default(0)
+  playedAt  DateTime @default(now())
+
+  @@index([cafeId, playedAt])
+}
